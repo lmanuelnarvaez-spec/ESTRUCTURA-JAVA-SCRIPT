@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner Didáctico Interactivo - JS Algorítmico</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header class="header-planning">
+        <h1>🗓️ Planner Didáctico Interactivo para Docentes</h1>
+        <p>Utiliza estructuras algorítmicas para validar y optimizar tu plan de clase.</p>
+    </header>
+
+    <main>
+        <section id="planificacion-tiempo">
+            <h2>1. Validación de Tiempo de Clase (Secuencial e Iterativa)</h2>
+            <div class="input-container">
+                <label for="duracion-clase">⏳ Duración Total de la Clase (minutos):</label>
+                <input type="number" id="duracion-clase" min="30" max="180" value="60" required>
+            </div>
+            
+            <div id="actividades-list">
+    <h3>Detalle de Actividades (Mínimo 3):</h3>
+    <div class="actividad-item">
+        <label for="tiempo1">Actividad 1 (Introducción):</label>
+        <input type="number" id="tiempo1" class="duracion-actividad" value="10" min="1" required>
+    </div>
+    <div class="actividad-item">
+        <label for="tiempo2">Actividad 2 (Desarrollo):</label>
+        <input type="number" id="tiempo2" class="duracion-actividad" value="35" min="1" required>
+    </div>
+    <div class="actividad-item">
+        <label for="tiempo3">Actividad 3 (Cierre y Evaluación):</label>
+        <input type="number" id="tiempo3" class="duracion-actividad" value="10" min="1" required>
+    </div>
+</div>
+            <button onclick="validarPlanTiempo()">✅ Validar Plan de Tiempo</button>
+
+            <div id="resultado-tiempo" class="resultado-box status-pending">
+                <h3>Análisis Temporal (Estructura Iterativa)</h3>
+                <p>Tiempo Total Planificado: <span id="tiempo-suma" class="resaltado">--</span> minutos</p>
+                <p>Tiempo Disponible (Diferencia): <span id="tiempo-diferencia" class="resaltado">--</span> minutos</p>
+                <p>Estado del Plan: <span id="estado-plan" class="resaltado status-text">A la espera de validación</span></p>
+            </div>
+        </section>
+        
+        <hr>
+
+        <section id="asignacion-recursos">
+            <h2>2. Asignación de Recursos Didácticos (Estructura Condicional)</h2>
+            <div class="input-container">
+                <label for="nivel-curso">📚 Nivel del Curso:</label>
+                <select id="nivel-curso" onchange="asignarRecursos()">
+                    <option value="inicial">Educación Inicial/Básica</option>
+                    <option value="media" selected>Educación Media</option>
+                    <option value="superior">Educación Superior/Adultos</option>
+                </select>
+            </div>
+
+            <div id="resultado-recursos" class="resultado-box">
+                <h3>Recursos Sugeridos (Estructura Condicional `switch`)</h3>
+                <ul id="lista-recursos" class="recursos-list">
+                    <li>Selecciona un nivel para ver sugerencias...</li>
+                </ul>
+                <blockquote id="justificacion-recursos">La asignación de recursos varía según la madurez y las necesidades pedagógicas del grupo.</blockquote>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Algoritmos en la Educación: Secuencial, Iterativa y Condicional.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
